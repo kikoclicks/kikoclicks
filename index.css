@@ -694,112 +694,40 @@ textarea.form-control {
 }
 
 /* --- RESPONSIVE LAYOUTS --- */
-@media (max-width: 1200px) {
-  .lightbox-arrow-left {
-    left: 20px;
-    top: auto;
-    bottom: -60px;
-    transform: none;
-  }
-  .lightbox-arrow-right {
-    right: 20px;
-    top: auto;
-    bottom: -60px;
-    transform: none;
-  }
-  .lightbox-content {
-    max-height: 75vh;
-  }
-  .lightbox-img {
-    max-height: 60vh;
-  }
-}
-
-}
-
 /* ==================== CLIENT PHOTOBOOK GALLERY & PASSWORD GATE ==================== */
 
 .hidden {
   display: none !important;
 }
 
-/* Password Gate screen style */
-.password-gate-container {
+/* Page base margins without header/footer */
+body.chatgpt_gradient_animation {
+  margin: 0;
+  padding: 4rem 2rem;
+  box-sizing: border-box;
+}
+
+/* Password Gate Screen (Passe-partout theme) */
+.gate-layout-container {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  padding: 2rem;
-  background-color: var(--bg-primary);
+  min-height: 90vh;
+  max-width: 1100px;
+  margin: 0 auto;
+  gap: 2.5rem;
 }
 
-.password-gate-box {
+/* Cover Image inside a massive white mat board */
+.gate-cover-mat {
+  background: #ffffff;
+  padding: 30px 30px 45px 30px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+  border: 1px solid #eaeaea;
   width: 100%;
-  max-width: 440px;
-  border: 1px solid var(--border-color);
-  padding: 3rem;
-  text-align: center;
-  background: rgba(10, 10, 10, 0.85);
-}
-
-.gate-logo {
-  height: 64px;
-  width: auto;
-  margin-bottom: 2rem;
-  filter: invert(1);
-  mix-blend-mode: screen;
-}
-
-.password-gate-box h2 {
-  font-size: 1.4rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  margin-bottom: 1rem;
-}
-
-.password-gate-box p {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin-bottom: 2rem;
-}
-
-.gate-form .form-group {
-  margin-bottom: 1.5rem;
-}
-
-.gate-form input {
-  text-align: center;
-  letter-spacing: 0.25em;
-  font-size: 1rem;
-}
-
-.gate-error {
-  color: #ef4444;
-  font-size: 0.85rem;
-  margin-top: 1rem;
-  display: none;
-}
-
-/* Header Extra for Client view */
-.client-info-tag {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  letter-spacing: 0.15em;
-  border: 1px solid var(--border-color);
-  padding: 0.4rem 1rem;
-}
-
-/* Welcoming cover layout (Horizontal 2:3 ratio) */
-.photobook-cover-wrap {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 4rem;
-  align-items: center;
-  margin-top: 2rem;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 4rem;
+  max-width: 900px;
+  box-sizing: border-box;
 }
 
 .photobook-cover-img-box {
@@ -807,62 +735,89 @@ textarea.form-control {
   width: 100%;
   aspect-ratio: 3/2; /* 2:3 Horizontal cover layout */
   overflow: hidden;
-  border: 1px solid var(--border-color);
-  background-color: #0d0d0d;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: #f7f7f7;
 }
 
 .photobook-cover-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%);
-  transition: var(--transition-smooth);
+  opacity: 0;
+  transition: opacity 0.8s ease;
 }
 
-.photobook-cover-img-box:hover .photobook-cover-img {
-  filter: grayscale(0%);
+/* Minimal Password Field at the bottom */
+.gate-input-wrap {
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
 }
 
-.photobook-cover-info {
+.gate-form-minimal {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding-bottom: 0.5rem;
 }
 
-.cover-title {
-  font-size: 2.2rem;
-  font-weight: 500;
+.gate-form-minimal input {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.95rem;
   letter-spacing: 0.1em;
-  line-height: 1.2;
-  margin-bottom: 1rem;
+  padding: 0.25rem;
+  width: 100%;
+  outline: none;
 }
 
-.cover-subtitle {
-  color: var(--text-secondary);
-  font-size: 1.05rem;
-  margin-bottom: 0.5rem;
-  letter-spacing: 0.05em;
-}
-
-.cover-meta {
+.gate-form-minimal input::placeholder {
   color: #555555;
-  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+}
+
+.gate-form-minimal button {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 2.5rem;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  padding: 0 0.5rem;
+  transition: opacity var(--transition-fast);
+}
+
+.gate-form-minimal button:hover {
+  opacity: 0.7;
+}
+
+.gate-error {
+  color: #ef4444;
+  font-size: 0.8rem;
+  margin-top: 0.75rem;
+  display: none;
+  letter-spacing: 0.05em;
 }
 
 /* Photobook Editorial Grid Layout */
 .photobook-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  grid-gap: 5rem 4rem;
-  margin-top: 4rem;
+  grid-gap: 6rem 5rem;
+  margin-top: 2rem;
 }
 
+/* Passe-partout style white frame */
 .photobook-item {
   display: flex;
   flex-direction: column;
+  background: #ffffff; /* Passe-partout card board */
+  padding: 24px 24px 36px 24px; /* White frame border padding */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45); /* Gives print depth */
+  border: 1px solid #eaeaea;
+  box-sizing: border-box;
 }
 
 /* Aspect ratio specific box styling */
@@ -870,20 +825,19 @@ textarea.form-control {
   position: relative;
   width: 100%;
   overflow: hidden;
-  border: 1px solid var(--border-color);
-  background-color: #0d0d0d;
+  border: 1px solid rgba(0, 0, 0, 0.08); /* Inner cut edge of mat board */
+  background-color: #f7f7f7;
 }
 
 .book-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%);
-  transition: var(--transition-smooth);
+  transition: transform var(--transition-smooth);
 }
 
 .photobook-image-box:hover .book-img {
-  filter: grayscale(0%);
+  transform: scale(1.02);
 }
 
 /* Specific Ratios classes */
@@ -907,31 +861,9 @@ textarea.form-control {
   width: 100%;
 }
 
-.col-left {
-  grid-column: 1;
-}
-
-.col-right {
-  grid-column: 2;
-}
-
-/* Image Meta & Descriptions underneath */
+/* Image Meta & Descriptions underneath (hidden since we don't want captions) */
 .photobook-meta-bar {
-  display: flex;
-  gap: 1rem;
-  margin-top: 1.25rem;
-  font-size: 0.85rem;
-  letter-spacing: 0.05em;
-}
-
-.photo-idx {
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.photo-label {
-  color: var(--text-secondary);
-  text-transform: uppercase;
+  display: none !important;
 }
 
 /* Hover Download Overlay Icon Button */
@@ -939,11 +871,11 @@ textarea.form-control {
   position: absolute;
   top: 15px;
   right: 15px;
-  background: rgba(0, 0, 0, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--text-primary);
-  width: 44px;
-  height: 44px;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -958,6 +890,33 @@ textarea.form-control {
 }
 
 .download-overlay-btn:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+/* Download Link at the bottom of the page */
+.delivery-footer-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 8rem 0 4rem 0;
+}
+
+.btn-delivery {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 1rem 2.5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: var(--transition-fast);
+}
+
+.btn-delivery:hover {
   background: var(--text-primary);
   color: var(--bg-primary);
   border-color: var(--text-primary);
@@ -965,18 +924,26 @@ textarea.form-control {
 
 /* Mobile Photobook Adjustments */
 @media (max-width: 980px) {
-  .photobook-cover-wrap {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
+  body.chatgpt_gradient_animation {
+    padding: 2rem 1rem;
+  }
+  
+  .gate-cover-mat {
+    padding: 15px 15px 25px 15px;
+  }
+  
+  .photobook-item {
+    padding: 15px 15px 25px 15px;
   }
   
   .photobook-grid {
     grid-template-columns: 1fr;
-    grid-gap: 3.5rem;
+    grid-gap: 4rem;
   }
   
-  .span-full, .col-left, .col-right {
+  .span-full {
     grid-column: span 1;
   }
 }
+
 
