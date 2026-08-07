@@ -1,0 +1,8 @@
+# Ignore large analysis report files
+analysis_report.csv
+analysis_report_summary.txt
+analysis_report_vault.csv
+analysis_report_vault_summary.txt
+
+# OS files
+.DS_Store
