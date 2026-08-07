@@ -713,7 +713,7 @@ body.chatgpt_gradient_animation {
   align-items: center;
   justify-content: center;
   min-height: 95vh;
-  max-width: 1600px; /* Increased to allow a larger cover */
+  max-width: 1200px; /* Reduced to medium-large size */
   width: 95%; /* Responsive scaling */
   margin: 0 auto;
   gap: 2.5rem;
@@ -726,7 +726,7 @@ body.chatgpt_gradient_animation {
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
   border: 1px solid #eaeaea;
   width: 100%;
-  max-width: 1600px; /* Increased cover to 1600px */
+  max-width: 1200px; /* Aligned to 1200px maximum */
   box-sizing: border-box;
 }
 
