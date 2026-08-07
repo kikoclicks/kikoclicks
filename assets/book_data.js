@@ -48,14 +48,6 @@ const galleryImages = [
     "title": "112"
   },
   {
-    "filename": "BacchanaliaAlentejana25-07-26-115(2).jpg",
-    "width": 1066,
-    "height": 1600,
-    "orientation": "portrait-4-5",
-    "isCover": false,
-    "title": "115(2)"
-  },
-  {
     "filename": "BacchanaliaAlentejana25-07-26-115.jpg",
     "width": 1066,
     "height": 1600,

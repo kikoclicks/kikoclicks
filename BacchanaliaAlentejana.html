@@ -79,21 +79,27 @@
 
       // 2. Function to render the dynamic grid (passe-partout style without labels)
       function renderGalleryGrid() {
-        const gridItems = galleryImages.filter(img => !img.isCover);
-        
-        photobookGrid.innerHTML = gridItems.map((img, index) => {
-          const isSpanFull = img.orientation === 'landscape-2-3';
-          const spanClass = isSpanFull ? 'span-full' : '';
-          
-          let aspectClass = 'aspect-4-5';
-          if (img.orientation === 'landscape-2-3') {
-            aspectClass = 'aspect-2-3';
-          } else if (img.orientation === 'portrait-9-16') {
-            aspectClass = 'aspect-9-16';
-          }
-          
+        const remaining = galleryImages.filter(img => !img.isCover);
+        const renderedIndices = new Set();
+        const htmlRows = [];
+
+        function getLandscapeHtml(img) {
           return `
-            <div class="photobook-item ${spanClass}">
+            <div class="photobook-item span-full">
+              <div class="photobook-image-box aspect-2-3">
+                <img src="assets/book_web/${img.filename}" alt="Slide ${img.title}" class="book-img" loading="lazy">
+                <a href="assets/book_web/${img.filename}" download="${img.filename}" class="download-overlay-btn" title="Download Web-Res">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                </a>
+              </div>
+            </div>
+          `;
+        }
+
+        function getPortraitHtml(img) {
+          let aspectClass = img.orientation === 'portrait-9-16' ? 'aspect-9-16' : 'aspect-4-5';
+          return `
+            <div class="photobook-item">
               <div class="photobook-image-box ${aspectClass}">
                 <img src="assets/book_web/${img.filename}" alt="Slide ${img.title}" class="book-img" loading="lazy">
                 <a href="assets/book_web/${img.filename}" download="${img.filename}" class="download-overlay-btn" title="Download Web-Res">
@@ -102,7 +108,66 @@
               </div>
             </div>
           `;
-        }).join('');
+        }
+
+        function getCenteredPortraitHtml(img) {
+          let aspectClass = img.orientation === 'portrait-9-16' ? 'aspect-9-16' : 'aspect-4-5';
+          return `
+            <div class="photobook-item span-full" style="max-width: 600px; margin: 0 auto;">
+              <div class="photobook-image-box ${aspectClass}">
+                <img src="assets/book_web/${img.filename}" alt="Slide ${img.title}" class="book-img" loading="lazy">
+                <a href="assets/book_web/${img.filename}" download="${img.filename}" class="download-overlay-btn" title="Download Web-Res">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                </a>
+              </div>
+            </div>
+          `;
+        }
+
+        for (let i = 0; i < remaining.length; i++) {
+          if (renderedIndices.has(i)) continue;
+
+          const img = remaining[i];
+
+          if (img.orientation === 'landscape-2-3') {
+            // Landscapes span the full row width
+            htmlRows.push(getLandscapeHtml(img));
+            renderedIndices.add(i);
+          } else {
+            // Portraits search greedily ahead for a matching partner
+            let partnerIndex = -1;
+
+            // Strict rule: force 139 and 139(2) side by side
+            const is139 = img.filename.includes('139');
+            if (is139) {
+              const partnerName = img.filename.includes('139(2)') ? '139.jpg' : '139(2).jpg';
+              partnerIndex = remaining.findIndex((other, idx) => 
+                idx > i && !renderedIndices.has(idx) && other.filename.includes(partnerName)
+              );
+            }
+
+            // Fallback: search for the next available portrait in sequence
+            if (partnerIndex === -1) {
+              partnerIndex = remaining.findIndex((other, idx) => 
+                idx > i && !renderedIndices.has(idx) && other.orientation !== 'landscape-2-3'
+              );
+            }
+
+            if (partnerIndex !== -1) {
+              // Pair side-by-side in grid
+              htmlRows.push(getPortraitHtml(img));
+              htmlRows.push(getPortraitHtml(remaining[partnerIndex]));
+              renderedIndices.add(i);
+              renderedIndices.add(partnerIndex);
+            } else {
+              // Odd-one-out centered layout
+              htmlRows.push(getCenteredPortraitHtml(img));
+              renderedIndices.add(i);
+            }
+          }
+        }
+        
+        photobookGrid.innerHTML = htmlRows.join('');
       }
 
       // 3. Handle Password Verification Form
