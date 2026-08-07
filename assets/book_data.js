@@ -80,14 +80,6 @@ const galleryImages = [
     "title": "117"
   },
   {
-    "filename": "BacchanaliaAlentejana25-07-26-118.jpg",
-    "width": 1600,
-    "height": 1280,
-    "orientation": "landscape-2-3",
-    "isCover": false,
-    "title": "118"
-  },
-  {
     "filename": "BacchanaliaAlentejana25-07-26-120.jpg",
     "width": 1066,
     "height": 1600,
@@ -118,14 +110,6 @@ const galleryImages = [
     "orientation": "landscape-2-3",
     "isCover": false,
     "title": "123"
-  },
-  {
-    "filename": "BacchanaliaAlentejana25-07-26-124(2).jpg",
-    "width": 1600,
-    "height": 1279,
-    "orientation": "landscape-2-3",
-    "isCover": false,
-    "title": "124(2)"
   },
   {
     "filename": "BacchanaliaAlentejana25-07-26-124.jpg",
@@ -208,14 +192,6 @@ const galleryImages = [
     "title": "133"
   },
   {
-    "filename": "BacchanaliaAlentejana25-07-26-133PSY.jpg",
-    "width": 1600,
-    "height": 1066,
-    "orientation": "landscape-2-3",
-    "isCover": false,
-    "title": "133PSY"
-  },
-  {
     "filename": "BacchanaliaAlentejana25-07-26-134.jpg",
     "width": 1600,
     "height": 1066,
@@ -230,14 +206,6 @@ const galleryImages = [
     "orientation": "landscape-2-3",
     "isCover": false,
     "title": "135(2)"
-  },
-  {
-    "filename": "BacchanaliaAlentejana25-07-26-135.jpg",
-    "width": 1600,
-    "height": 1066,
-    "orientation": "landscape-2-3",
-    "isCover": false,
-    "title": "135"
   },
   {
     "filename": "BacchanaliaAlentejana25-07-26-136.jpg",
@@ -262,14 +230,6 @@ const galleryImages = [
     "orientation": "portrait-4-5",
     "isCover": false,
     "title": "138(2)"
-  },
-  {
-    "filename": "BacchanaliaAlentejana25-07-26-138.jpg",
-    "width": 1066,
-    "height": 1600,
-    "orientation": "portrait-4-5",
-    "isCover": false,
-    "title": "138"
   },
   {
     "filename": "BacchanaliaAlentejana25-07-26-139(2).jpg",
@@ -376,14 +336,6 @@ const galleryImages = [
     "title": "150"
   },
   {
-    "filename": "BacchanaliaAlentejana25-07-26-151.jpg",
-    "width": 1600,
-    "height": 1279,
-    "orientation": "landscape-2-3",
-    "isCover": false,
-    "title": "151"
-  },
-  {
     "filename": "BacchanaliaAlentejana25-07-26-152.jpg",
     "width": 1600,
     "height": 1066,
@@ -416,43 +368,11 @@ const galleryImages = [
     "title": "155"
   },
   {
-    "filename": "BacchanaliaAlentejana25-07-26-156(2).jpg",
-    "width": 1600,
-    "height": 1066,
-    "orientation": "landscape-2-3",
-    "isCover": false,
-    "title": "156(2)"
-  },
-  {
     "filename": "BacchanaliaAlentejana25-07-26-156.jpg",
     "width": 1600,
     "height": 1066,
     "orientation": "landscape-2-3",
     "isCover": false,
     "title": "156"
-  },
-  {
-    "filename": "BacchanaliaAlentejana25-07-26-psymilenedelic1.jpg",
-    "width": 1066,
-    "height": 1600,
-    "orientation": "portrait-4-5",
-    "isCover": false,
-    "title": "psymilenedelic1"
-  },
-  {
-    "filename": "BacchanaliaAlentejana25-07-26-psymilenedelic2.jpg",
-    "width": 1066,
-    "height": 1600,
-    "orientation": "portrait-4-5",
-    "isCover": false,
-    "title": "psymilenedelic2"
-  },
-  {
-    "filename": "BacchanaliaAlentejana25-07-26-psymilenedelic3.jpg",
-    "width": 1066,
-    "height": 1600,
-    "orientation": "portrait-4-5",
-    "isCover": false,
-    "title": "psymilenedelic3"
   }
 ];
