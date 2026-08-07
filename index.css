@@ -719,21 +719,21 @@ body.chatgpt_gradient_animation {
   gap: 2.5rem;
 }
 
-/* Cover Image inside a massive white mat board (reduced frame) */
+/* Cover Image inside a massive white mat board (reduced frame, expanded max-width) */
 .gate-cover-mat {
   background: #ffffff;
   padding: 15px 15px 22px 15px; /* Reduced to half */
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
   border: 1px solid #eaeaea;
   width: 100%;
-  max-width: 900px;
+  max-width: 1400px; /* Increased cover to 1400px */
   box-sizing: border-box;
 }
 
 .photobook-cover-img-box {
   position: relative;
   width: 100%;
-  aspect-ratio: 3/2; /* 2:3 Horizontal cover layout */
+  height: auto; /* Auto height to respect proportions */
   overflow: hidden;
   border: 1px solid rgba(0, 0, 0, 0.08);
   background-color: #f7f7f7;
@@ -741,8 +741,8 @@ body.chatgpt_gradient_animation {
 
 .photobook-cover-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto; /* Natural scaling */
+  display: block;
   opacity: 0;
   transition: opacity 0.8s ease;
 }
@@ -806,8 +806,8 @@ body.chatgpt_gradient_animation {
   width: 100%;
   max-width: 1600px; /* Expanded grid container */
   margin: 0 auto;
-  padding: 0 2rem;
-  position: relative; /* Anchor for absolute elements like logo */
+  padding: 0 240px 0 2rem; /* Right padding to prevent photos from overlapping the logo */
+  box-sizing: border-box;
 }
 
 /* Photobook Editorial Grid Layout */
@@ -829,10 +829,11 @@ body.chatgpt_gradient_animation {
   box-sizing: border-box;
 }
 
-/* Aspect ratio specific box styling */
+/* Aspect ratio specific box styling - height auto to prevent cropping */
 .photobook-image-box {
   position: relative;
   width: 100%;
+  height: auto; /* Auto height to respect proportions */
   overflow: hidden;
   border: 1px solid rgba(0, 0, 0, 0.08); /* Inner cut edge of mat board */
   background-color: #f7f7f7;
@@ -840,8 +841,8 @@ body.chatgpt_gradient_animation {
 
 .book-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto; /* Natural height */
+  display: block;
   transition: transform var(--transition-smooth);
 }
 
@@ -849,23 +850,15 @@ body.chatgpt_gradient_animation {
   transform: scale(1.02);
 }
 
-/* Specific Ratios classes */
-.aspect-2-3 {
-  aspect-ratio: 3/2; /* Landscape */
-}
-
-.aspect-4-5 {
-  aspect-ratio: 4/5; /* Portrait */
-}
-
-.aspect-9-16 {
-  aspect-ratio: 9/16; /* Portrait Phone */
+/* Specific Ratios classes - disabled to prevent cropping */
+.aspect-2-3, .aspect-4-5, .aspect-9-16 {
+  aspect-ratio: auto;
 }
 
 /* Grid Layout Spans */
 .span-full {
   grid-column: span 2;
-  max-width: 1400px; /* Increased from 900px to make photos much larger */
+  max-width: 1200px; /* Reduced to 1200px maximum width in the gallery */
   margin: 0 auto;
   width: 100%;
 }
@@ -956,14 +949,14 @@ body.chatgpt_gradient_animation {
   }
 }
 
-/* Floating top-right gallery logo */
+/* Floating top-right gallery logo (Always fixed in place as user scrolls) */
 .gallery-logo-wrap {
-  position: absolute;
-  top: -1rem; /* Floats inside header section */
-  right: 2rem;
-  width: 160px;
-  height: 160px;
-  z-index: 10;
+  position: fixed;
+  top: 3rem;
+  right: 3rem;
+  width: 180px; /* Made slightly larger */
+  height: 180px;
+  z-index: 100;
 }
 
 .gallery-logo-img {
@@ -976,6 +969,10 @@ body.chatgpt_gradient_animation {
 
 /* Mobile top logo adjustments */
 @media (max-width: 980px) {
+  .container-large {
+    padding: 0 1rem; /* Remove right padding on mobile */
+  }
+  
   .gallery-logo-wrap {
     position: relative;
     top: 0;
@@ -985,6 +982,7 @@ body.chatgpt_gradient_animation {
     height: 120px;
   }
 }
+
 
 
 
