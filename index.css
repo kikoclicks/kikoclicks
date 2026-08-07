@@ -197,8 +197,7 @@ img {
 .logo-symbol-img {
   height: 48px;
   width: auto;
-  filter: invert(1);
-  mix-blend-mode: screen;
+  filter: invert(1) hue-rotate(180deg);
 }
 
 .logo-text {
@@ -963,8 +962,7 @@ body.chatgpt_gradient_animation {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: invert(1);
-  mix-blend-mode: screen;
+  filter: invert(1) hue-rotate(180deg);
 }
 
 /* Mobile top logo adjustments */
