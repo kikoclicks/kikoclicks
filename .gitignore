@@ -6,3 +6,8 @@ analysis_report_vault_summary.txt
 
 # OS files
 .DS_Store
+
+# Exclude raw 809MB full-size client delivery images from git
+assets/book/
+optimize.py
+

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bacchanalia Alentejana | Kiko Carvalho Photography</title>
   <link rel="stylesheet" href="index.css">
+  <script src="assets/book_data.js"></script>
 </head>
 <body class="chatgpt_gradient_animation">
 
@@ -29,9 +30,9 @@
   <section class="section">
     <div class="container">
       <div class="photobook-cover-wrap">
-        <!-- Horizontal 2:3 Cover Image (uses placeholder initially) -->
+        <!-- Horizontal 2:3 Cover Image (loads dynamically on DOM load) -->
         <div class="photobook-cover-img-box">
-          <img src="assets/projects/project3.png" alt="Bacchanalia Alentejana Cover" class="photobook-cover-img">
+          <img id="coverImage" src="" alt="Bacchanalia Alentejana Cover" class="photobook-cover-img" style="opacity: 0; transition: opacity 0.5s ease;">
         </div>
         
         <div class="photobook-cover-info">
@@ -49,11 +50,11 @@
             <div id="gateError" class="gate-error" style="color: #ef4444; font-size: 0.85rem; margin-top: 0.75rem; display: none;">Incorrect password. Please try again.</div>
           </div>
 
-          <!-- Download All Button (hidden by default, shown when correct) -->
-          <button id="downloadAllBtn" class="btn hidden">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px; vertical-align: middle;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            Download All Images (ZIP)
-          </button>
+          <!-- Download All Button (hidden by default, redirects to Google Drive) -->
+          <a id="downloadAllBtn" href="YOUR_GOOGLE_DRIVE_FOLDER_LINK_HERE" target="_blank" class="btn hidden" style="text-decoration: none; display: inline-flex; align-items: center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download Full-Size Images (Google Drive)
+          </a>
         </div>
       </div>
     </div>
@@ -61,67 +62,11 @@
 
   <!-- ==================== PRIVATE GALLERY CONTENT (HIDDEN BY DEFAULT) ==================== -->
   <div id="galleryContent" class="hidden">
-    <!-- Photobook Layout Grid (Mixed Ratios: 2:3, 4:5, 9:16) -->
+    <!-- Photobook Layout Grid (Loaded Dynamically) -->
     <section class="section" style="padding-top: 0;">
       <div class="container">
-        <div class="photobook-grid">
-          
-          <!-- Image 1: Landscape (2:3) -->
-          <div class="photobook-item span-full">
-            <div class="photobook-image-box aspect-2-3">
-              <img src="assets/projects/project2.png" alt="Tokyo Streets - Landscape 2:3" class="book-img">
-              <a href="assets/projects/project2.png" download="tokyo_streets_landscape.png" class="download-overlay-btn" title="Download High-Res">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-              </a>
-            </div>
-            <div class="photobook-meta-bar">
-              <span class="photo-idx">01.</span>
-              <span class="photo-label">Shibuya Crossing — Landscape (2:3)</span>
-            </div>
-          </div>
-
-          <!-- Left Page: Portrait (4:5) -->
-          <div class="photobook-item col-left">
-            <div class="photobook-image-box aspect-4-5">
-              <img src="assets/projects/project1.png" alt="Architecture - Portrait 4:5" class="book-img">
-              <a href="assets/projects/project1.png" download="architecture_portrait.png" class="download-overlay-btn" title="Download High-Res">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-              </a>
-            </div>
-            <div class="photobook-meta-bar">
-              <span class="photo-idx">02.</span>
-              <span class="photo-label">Concrete Museum — Portrait (4:5)</span>
-            </div>
-          </div>
-
-          <!-- Right Page: Portrait (9:16) -->
-          <div class="photobook-item col-right">
-            <div class="photobook-image-box aspect-9-16">
-              <img src="assets/projects/project4.png" alt="Abstract rendering - Portrait 9:16" class="book-img">
-              <a href="assets/projects/project4.png" download="abstract_fluid_9_16.png" class="download-overlay-btn" title="Download High-Res">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-              </a>
-            </div>
-            <div class="photobook-meta-bar">
-              <span class="photo-idx">03.</span>
-              <span class="photo-label">Fluid Dreams — Portrait (9:16)</span>
-            </div>
-          </div>
-
-          <!-- Image 4: Landscape (2:3) -->
-          <div class="photobook-item span-full">
-            <div class="photobook-image-box aspect-2-3">
-              <img src="assets/projects/project3.png" alt="Aura Studio Design - Landscape 2:3" class="book-img">
-              <a href="assets/projects/project3.png" download="aura_studio_branding.png" class="download-overlay-btn" title="Download High-Res">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-              </a>
-            </div>
-            <div class="photobook-meta-bar">
-              <span class="photo-idx">04.</span>
-              <span class="photo-label">Minimalist Brand Mockup — Landscape (2:3)</span>
-            </div>
-          </div>
-
+        <div id="photobookGrid" class="photobook-grid">
+          <!-- Dynamic items will be injected here -->
         </div>
       </div>
     </section>
@@ -142,16 +87,68 @@
       const galleryContent = document.getElementById('galleryContent');
       const gateError = document.getElementById('gateError');
       const downloadAllBtn = document.getElementById('downloadAllBtn');
+      const coverImage = document.getElementById('coverImage');
+      const photobookGrid = document.getElementById('photobookGrid');
 
       // The Password configuration (Plain text comparison for static site simplicity)
-      // Change 'clicks2026' to whatever password you want to give to the client!
       const CLIENT_PASSWORD = 'clicks2026';
 
+      // 1. Load cover image dynamically on load
+      const coverData = galleryImages.find(img => img.isCover);
+      if (coverData) {
+        coverImage.src = `assets/book_web/${coverData.filename}`;
+        coverImage.onload = () => {
+          coverImage.style.opacity = '1';
+        };
+      } else {
+        // Fallback if no cover found in metadata
+        coverImage.src = 'assets/projects/project3.png';
+        coverImage.style.opacity = '1';
+      }
+
+      // 2. Function to render the dynamic grid
+      function renderGalleryGrid() {
+        const gridItems = galleryImages.filter(img => !img.isCover);
+        
+        photobookGrid.innerHTML = gridItems.map((img, index) => {
+          const isSpanFull = img.orientation === 'landscape-2-3';
+          const spanClass = isSpanFull ? 'span-full' : '';
+          
+          let aspectClass = 'aspect-4-5';
+          if (img.orientation === 'landscape-2-3') {
+            aspectClass = 'aspect-2-3';
+          } else if (img.orientation === 'portrait-9-16') {
+            aspectClass = 'aspect-9-16';
+          }
+          
+          const labelIndex = String(index + 1).padStart(2, '0');
+          
+          return `
+            <div class="photobook-item ${spanClass}">
+              <div class="photobook-image-box ${aspectClass}">
+                <img src="assets/book_web/${img.filename}" alt="Image ${labelIndex}" class="book-img" loading="lazy">
+                <a href="assets/book_web/${img.filename}" download="${img.filename}" class="download-overlay-btn" title="Download Web-Res">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                </a>
+              </div>
+              <div class="photobook-meta-bar">
+                <span class="photo-idx">${labelIndex}.</span>
+                <span class="photo-label">Bacchanalia Alentejana — Slide ${img.title}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 3. Handle Password Verification Form
       passwordForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const enteredPassword = document.getElementById('gatePassword').value.trim();
 
         if (enteredPassword === CLIENT_PASSWORD) {
+          // Render the grid first
+          renderGalleryGrid();
+          
           // Successfully unlocked
           passwordGate.classList.add('hidden');
           downloadAllBtn.classList.remove('hidden');
@@ -168,26 +165,6 @@
           document.getElementById('gatePassword').value = '';
         }
       });
-
-      // Download All handler
-      if (downloadAllBtn) {
-        downloadAllBtn.addEventListener('click', () => {
-          const downloadLinks = document.querySelectorAll('.download-overlay-btn');
-          
-          if (confirm(`Do you want to download all ${downloadLinks.length} files in this photobook? (Your browser will prompt downloads sequentially.)`)) {
-            downloadLinks.forEach((link, index) => {
-              setTimeout(() => {
-                const trigger = document.createElement('a');
-                trigger.href = link.href;
-                trigger.download = link.download || `image_${index + 1}.png`;
-                document.body.appendChild(trigger);
-                trigger.click();
-                document.body.removeChild(trigger);
-              }, index * 400); // Stagger download prompts to avoid browser block
-            });
-          }
-        });
-      }
     });
   </script>
 </body>
