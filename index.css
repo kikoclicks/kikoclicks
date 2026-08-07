@@ -719,10 +719,10 @@ body.chatgpt_gradient_animation {
   gap: 2.5rem;
 }
 
-/* Cover Image inside a massive white mat board */
+/* Cover Image inside a massive white mat board (reduced frame) */
 .gate-cover-mat {
   background: #ffffff;
-  padding: 30px 30px 45px 30px;
+  padding: 15px 15px 22px 15px; /* Reduced to half */
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
   border: 1px solid #eaeaea;
   width: 100%;
@@ -801,11 +801,20 @@ body.chatgpt_gradient_animation {
   letter-spacing: 0.05em;
 }
 
+/* Container for extra large matted gallery spacing */
+.container-large {
+  width: 100%;
+  max-width: 1600px; /* Expanded grid container */
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative; /* Anchor for absolute elements like logo */
+}
+
 /* Photobook Editorial Grid Layout */
 .photobook-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  grid-gap: 6rem 5rem;
+  grid-gap: 4rem 3rem; /* Tighter gap to make photos even bigger */
   margin-top: 2rem;
 }
 
@@ -856,7 +865,7 @@ body.chatgpt_gradient_animation {
 /* Grid Layout Spans */
 .span-full {
   grid-column: span 2;
-  max-width: 900px;
+  max-width: 1400px; /* Increased from 900px to make photos much larger */
   margin: 0 auto;
   width: 100%;
 }
@@ -943,7 +952,39 @@ body.chatgpt_gradient_animation {
   
   .span-full {
     grid-column: span 1;
+    max-width: 100%;
   }
 }
+
+/* Floating top-right gallery logo */
+.gallery-logo-wrap {
+  position: absolute;
+  top: -1rem; /* Floats inside header section */
+  right: 2rem;
+  width: 160px;
+  height: 160px;
+  z-index: 10;
+}
+
+.gallery-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+/* Mobile top logo adjustments */
+@media (max-width: 980px) {
+  .gallery-logo-wrap {
+    position: relative;
+    top: 0;
+    right: 0;
+    margin: 0 auto 3rem auto;
+    width: 120px;
+    height: 120px;
+  }
+}
+
 
 
