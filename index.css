@@ -1012,6 +1012,7 @@ body.lock-scroll {
 .construction-box {
   text-align: center;
   max-width: 480px;
+  cursor: default;
 }
 
 .construction-logo {
@@ -1019,6 +1020,7 @@ body.lock-scroll {
   width: auto;
   margin-bottom: 2rem;
   filter: invert(1) hue-rotate(180deg);
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.25, 1);
 }
 
 .construction-title {
@@ -1028,6 +1030,7 @@ body.lock-scroll {
   letter-spacing: 0.25em;
   color: var(--text-primary);
   margin-bottom: 1rem;
+  transition: letter-spacing 0.8s cubic-bezier(0.25, 1, 0.25, 1), color 0.8s ease;
 }
 
 .construction-subtitle {
@@ -1035,6 +1038,22 @@ body.lock-scroll {
   color: var(--text-secondary);
   letter-spacing: 0.1em;
   line-height: 1.6;
+  transition: letter-spacing 0.8s cubic-bezier(0.25, 1, 0.25, 1), color 0.8s ease;
+}
+
+/* Hover micro-interactions: text and logo expand smoothly */
+.construction-box:hover .construction-logo {
+  transform: scale(1.08);
+}
+
+.construction-box:hover .construction-title {
+  letter-spacing: 0.35em; /* Expanded spacing */
+  color: #ffffff;
+}
+
+.construction-box:hover .construction-subtitle {
+  letter-spacing: 0.15em; /* Expanded spacing */
+  color: var(--text-primary);
 }
 
 
