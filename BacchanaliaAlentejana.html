@@ -36,7 +36,7 @@
     </div>
 
     <!-- Photobook Layout Grid -->
-    <section class="section" style="padding-top: 0; padding-bottom: 0;">
+    <section class="section" style="padding-top: 0; padding-bottom: 0; border-bottom: none;">
       <div class="container-large">
         <div id="photobookGrid" class="photobook-grid">
           <!-- Dynamic items will be injected here -->
@@ -134,24 +134,10 @@
             htmlRows.push(getLandscapeHtml(img));
             renderedIndices.add(i);
           } else {
-            // Portraits search greedily ahead for a matching partner
-            let partnerIndex = -1;
-
-            // Strict rule: force 139 and 139(2) side by side
-            const is139 = img.filename.includes('139');
-            if (is139) {
-              const partnerName = img.filename.includes('139(2)') ? '139.jpg' : '139(2).jpg';
-              partnerIndex = remaining.findIndex((other, idx) => 
-                idx > i && !renderedIndices.has(idx) && other.filename.includes(partnerName)
-              );
-            }
-
-            // Fallback: search for the next available portrait in sequence
-            if (partnerIndex === -1) {
-              partnerIndex = remaining.findIndex((other, idx) => 
-                idx > i && !renderedIndices.has(idx) && other.orientation !== 'landscape-2-3'
-              );
-            }
+            // Find the next available portrait in sequence
+            let partnerIndex = remaining.findIndex((other, idx) => 
+              idx > i && !renderedIndices.has(idx) && other.orientation !== 'landscape-2-3'
+            );
 
             if (partnerIndex !== -1) {
               // Pair side-by-side in grid
