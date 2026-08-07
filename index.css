@@ -727,13 +727,17 @@ body.chatgpt_gradient_animation {
   border: 1px solid #eaeaea;
   width: 100%;
   max-width: 1200px; /* Aligned to 1200px maximum */
+  max-height: 60vh; /* Limits short-side height on laptops */
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
 }
 
 .photobook-cover-img-box {
   position: relative;
   width: 100%;
-  height: auto; /* Auto height to respect proportions */
+  height: 100%; /* Fill mat board space */
+  max-height: 55vh; /* Keep photo height shorter */
   overflow: hidden;
   border: 1px solid rgba(0, 0, 0, 0.08);
   background-color: #f7f7f7;
@@ -741,7 +745,8 @@ body.chatgpt_gradient_animation {
 
 .photobook-cover-img {
   width: 100%;
-  height: auto; /* Natural scaling */
+  height: 100%;
+  object-fit: cover; /* Crop slightly to prevent scroll overflows */
   display: block;
   opacity: 0;
   transition: opacity 0.8s ease;
