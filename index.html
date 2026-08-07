@@ -288,6 +288,19 @@
 
   <script src="index.js"></script>
   <script>
+    // Secret URL parameter backdoor to preview the site while under reconstruction
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('preview') === 'false') {
+      localStorage.removeItem('previewMode');
+    } else if (urlParams.get('preview') === 'true' || localStorage.getItem('previewMode') === 'true') {
+      document.body.classList.remove('lock-scroll');
+      const overlay = document.querySelector('.construction-overlay');
+      if (overlay) {
+        overlay.style.display = 'none';
+      }
+      localStorage.setItem('previewMode', 'true');
+    }
+
     // Additional JS to bind the header nav category items directly to opening the blurb lightbox sliders
     document.querySelectorAll('[data-nav-category]').forEach(link => {
       link.addEventListener('click', (e) => {
