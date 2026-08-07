@@ -722,7 +722,7 @@ body.chatgpt_gradient_animation {
 /* Cover Image inside a massive white mat board (reduced frame, expanded max-width) */
 .gate-cover-mat {
   background: #ffffff;
-  padding: 15px 15px 22px 15px; /* Reduced to half */
+  padding: 10px 10px 15px 10px; /* Reduced to 1/3 of original size */
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
   border: 1px solid #eaeaea;
   width: 100%;
