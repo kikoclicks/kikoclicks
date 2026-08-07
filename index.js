@@ -20,8 +20,10 @@ document.addEventListener('DOMContentLoaded', () => {
       { src: 'assets/projects/project3.png', title: 'Design Office Mockup — Spaces' }
     ],
     projects: [
-      { src: 'assets/projects/project3.png', title: 'Aura Design Identity — Projects' },
-      { src: 'assets/projects/project4.png', title: 'Fluid Metallic Forms — Projects' }
+      { src: 'assets/projects/project3.png', title: 'Cenoarte Set & Exhibition Design — Custom commercial spaces, museum displays, and set designs.' },
+      { src: 'assets/projects/project4.png', title: 'Moana Glass Lahaina — Handcrafted hot-glass furnace sculptures and instructor work.' },
+      { src: 'assets/projects/project1.png', title: 'MCG Surfboards — Brand graphics, apparel art, and custom board illustration.' },
+      { src: 'assets/projects/project2.png', title: 'TheNewspaperAct — Interactive public art street installations and visual projects.' }
     ],
     series: [
       { src: 'assets/projects/project4.png', title: 'Chrome Surrealism — Series' },
