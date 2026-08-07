@@ -811,7 +811,7 @@ body.chatgpt_gradient_animation {
   width: 100%;
   max-width: 1600px; /* Expanded grid container */
   margin: 0 auto;
-  padding: 0 240px 0 2rem; /* Right padding to prevent photos from overlapping the logo */
+  padding: 0 200px 0 2rem; /* Reduced to 200px to match smaller logo */
   box-sizing: border-box;
 }
 
@@ -959,8 +959,8 @@ body.chatgpt_gradient_animation {
   position: fixed;
   top: 3rem;
   right: 3rem;
-  width: 180px; /* Made slightly larger */
-  height: 180px;
+  width: 140px; /* Reduced by 20% (from 180px) */
+  height: 140px;
   z-index: 100;
 }
 
@@ -982,8 +982,8 @@ body.chatgpt_gradient_animation {
     top: 0;
     right: 0;
     margin: 0 auto 3rem auto;
-    width: 120px;
-    height: 120px;
+    width: 100px; /* Scaled down proportionally */
+    height: 100px;
   }
 }
 
