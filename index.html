@@ -500,14 +500,14 @@
       const gateInput = document.getElementById('gateInput');
       const gateError = document.getElementById('gateError');
 
-      if (localStorage.getItem('kc_preview_unlocked') === '1') {
+      if (sessionStorage.getItem('kc_preview_unlocked') === '1') {
         gateOverlay.classList.add('hidden');
       }
 
       gateForm.addEventListener('submit', (e) => {
         e.preventDefault();
         if (gateInput.value === PASS) {
-          localStorage.setItem('kc_preview_unlocked', '1');
+          sessionStorage.setItem('kc_preview_unlocked', '1');
           gateOverlay.classList.add('hidden');
           gateError.textContent = '';
         } else {

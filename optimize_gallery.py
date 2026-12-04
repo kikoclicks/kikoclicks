@@ -5,7 +5,7 @@ from collections import defaultdict
 from datetime import datetime
 from PIL import Image, ImageOps
 
-SOURCE_DIR = "/Volumes/2026/Photos 4 Website (EXP)/Exp 2"
+SOURCE_DIR = "/Volumes/2026/Photos 4 Website (EXP)"
 THUMB_DIR = "assets/gallery/thumb"
 GRID_DIR = "assets/gallery/grid"
 FULL_DIR = "assets/gallery/full"
