@@ -243,9 +243,104 @@
 
     .lb-prev { left: 14px; }
     .lb-next { right: 14px; }
+
+    /* Password Splash Gate */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .gate-overlay.hidden {
+      display: none;
+    }
+
+    .gate-box {
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .gate-logo {
+      height: 54px;
+      width: auto;
+      display: block;
+    }
+
+    .gate-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .gate-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: -8px;
+    }
+
+    .gate-form {
+      width: 100%;
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .gate-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .gate-input:focus {
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .gate-btn {
+      padding: 10px 16px;
+      background: var(--text);
+      color: var(--bg);
+      border: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .gate-error {
+      font-size: 0.75rem;
+      color: #f87171;
+      min-height: 1em;
+    }
   </style>
 </head>
 <body>
+  <div class="gate-overlay" id="gateOverlay">
+    <div class="gate-box">
+      <img src="assets/logo-new.png" alt="Kiko Carvalho" class="gate-logo" onerror="this.style.display='none'">
+      <form class="gate-form" id="gateForm">
+        <input type="password" class="gate-input" id="gateInput" placeholder="Password" autocomplete="off" required>
+        <button type="submit" class="gate-btn">Enter</button>
+      </form>
+      <div class="gate-error" id="gateError"></div>
+    </div>
+  </div>
   <header class="topbar">
     <a href="#" class="brand">
       <img src="assets/logo-new.png" alt="Kiko Carvalho" onerror="this.style.display='none'">
@@ -397,6 +492,29 @@
         if (!lbDialog.open) return;
         if (e.key === 'ArrowLeft') stepLightbox(-1);
         else if (e.key === 'ArrowRight') stepLightbox(1);
+      });
+
+      const PASS = 'coffeemug79';
+      const gateOverlay = document.getElementById('gateOverlay');
+      const gateForm = document.getElementById('gateForm');
+      const gateInput = document.getElementById('gateInput');
+      const gateError = document.getElementById('gateError');
+
+      if (localStorage.getItem('kc_preview_unlocked') === '1') {
+        gateOverlay.classList.add('hidden');
+      }
+
+      gateForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (gateInput.value === PASS) {
+          localStorage.setItem('kc_preview_unlocked', '1');
+          gateOverlay.classList.add('hidden');
+          gateError.textContent = '';
+        } else {
+          gateError.textContent = 'Incorrect password';
+          gateInput.value = '';
+          gateInput.focus();
+        }
       });
 
       renderAlbumGrid();
